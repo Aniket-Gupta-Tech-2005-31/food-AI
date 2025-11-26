@@ -1,0 +1,5 @@
+"""
+Core Django project package.
+"""
+
+

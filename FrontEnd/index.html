@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Food Price Intelligence</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">FoodPrice<span>AI</span></div>
+      <nav class="nav">
+        <a href="#home-section">Home</a>
+        <a href="#dashboard-section">Dashboard</a>
+        <a href="auth.html" id="nav-login-label">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section id="home-section" class="card">
+        <h2>Smart Zomato &amp; Swiggy Comparison</h2>
+        <p class="message">
+          अपनी location डालो और popular dishes के लिए दोनों platforms की live total
+          कीमत, savings और AI analysis देखो।
+        </p>
+        <div class="search-row">
+          <input
+            type="text"
+            id="location-input"
+            placeholder="PIN code या Area (e.g. Kalyan West)"
+          />
+          <button id="explore-btn">Explore deals</button>
+        </div>
+        <p id="home-message" class="message"></p>
+
+        <div id="cards-grid" class="results-grid"></div>
+      </section>
+
+      <section id="cart-section" class="card">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+      </section>
+
+      <section id="dashboard-section" class="card">
+        <h2>Objective Dashboard</h2>
+        <div class="dashboard-grid">
+          <div class="metric">
+            <span class="metric-label">Total Savings</span>
+            <span id="metric-savings" class="metric-value">₹0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Peak Price Hours</span>
+            <span id="metric-peak-hours" class="metric-value">–</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Best Restaurants</span>
+            <span id="metric-best-restaurants" class="metric-value">–</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Prediction Accuracy</span>
+            <span id="metric-accuracy" class="metric-value">–</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Analysis modal -->
+    <div id="analysis-modal" class="modal hidden">
+      <div class="modal-content card">
+        <button id="modal-close" class="modal-close">×</button>
+        <h3 id="modal-title">Analysis</h3>
+        <div class="results-grid">
+          <div class="card-sub">
+            <h4>Price Prediction (Next 24 hours)</h4>
+            <canvas id="price-chart"></canvas>
+            <p id="prediction-summary"></p>
+          </div>
+          <div class="card-sub">
+            <h4>Recommendations</h4>
+            <ul id="recommendations-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Prototype &bull; AI Food Price Intelligence</span>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
